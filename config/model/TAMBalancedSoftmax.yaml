@@ -1,0 +1,6 @@
+# Hyper-parameter for TAM
+warmup: 1                     # (int) Warmup epoch.
+tam_alpha: 2.5                # (float) coefficient of ACM.
+tam_beta: 0.5                 # (float) coefficient of ADM.
+temp_phi: 1.2                 # (float) classwise temperature.
+temp_gamma: 0.4               # (float) classwise temperature.

@@ -1,0 +1,5 @@
+warmup: 1               # (int) Warmup epoch.
+tau: 2                  # (int) Temperature in the softmax function when calculating confidence-based node hardness.
+max: True               # (bool) Synthesizing to max or mean num of training set. default is mean.
+no_mask: True           # (bool) Whether to mask the self class in sampling neighbor classes. default is mask'.
+gdc: 'ppr'              # (str) way to get the weighted graph. Could be one of ['ppr', 'hk', 'none'].

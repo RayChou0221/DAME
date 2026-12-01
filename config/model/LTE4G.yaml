@@ -1,0 +1,63 @@
+# ============================================================================
+# LTE4G（迁移到 DAME）超参数
+#
+# 说明：
+#   * overall.yaml 提供 hidden / dropout / weight_decay / early_stop_patience；
+#     本文件只放 LTE4G 专有项，二者按 overall -> model -> dataset 顺序合并。
+#   * 默认值对齐原版 LTE4G-main/arg.py（sep_class=pareto_73, sep_degree=5,
+#     class_weight=True, gamma=1, alpha=0.6, lr=lr_expert=0.01）。
+#   * 训练代价 ≈ (ep + 4*expert_ep + 2*curriculum_ep) 次前向；
+#     Cora/CiteSeer 全流程约 1~3 分钟（V100），PubMed 约 5~10 分钟。
+# ============================================================================
+
+# ------------------------------ Stage 1: 编码器 ------------------------------
+ep: 300                 # 编码器(encoder + classifier_og)训练轮数
+ep_early: 100           # 早停耐心（监控 val 的 0.5*(BAcc+F1)）
+lr: 0.01                # 编码器学习率
+class_weight: True      # 类别逆频率加权（已按“样本加权均值为 1”归一）
+gamma: 1.0              # focal loss 的 focusing 参数
+alpha: 0.6              # 关闭 class_weight 时的 focal 缩放系数
+
+# --------------------- Stage 2: head/tail 与类原型 ---------------------------
+sep_ratio: 0.7          # head 类占比，sep_point = round(sep_ratio * C)（原版 pareto_73）
+sep_degree: auto        # head/tail 度数阈值：auto=训练节点平均度；也可写整数如 5 / 10
+proto_criterion: mean   # 每类原型的目标样本数：mean / median / max
+proto_topk: 10          # 相似节点候选池 top-k
+
+# -------------------------- Stage 3: 四个专家 --------------------------------
+expert_ep: 200          # 每个专家的训练轮数
+expert_early: 100       # 专家早停耐心
+expert_use_conv: True   # False 时专家/学生只用 MLP 头（大图如 ogbn-arxiv 建议 False）
+lr_expert: 0.01         # 专家/学生学习率
+
+# -------------------------- Stage 4: 两个学生 --------------------------------
+curriculum_ep: 300      # 学生 KD 课程轮数（cos 退火，head 权重 1 -> 0）
+T: 1.0                  # 知识蒸馏温度
+
+# ------------------------------ 其它 -----------------------------------------
+rec: False              # 边重建（GraphSMOTE 式，O(N^2)，仅小图开启）
+rw: 1.0e-6              # 重建损失权重
+cls_og: GNN             # 原图分类器：GNN（1 层 GNN + 线性头）或 MLP
+pretrained_encoder: False   # DAME 工程无 pretrained/ 目录，保持 False
+
+# ============================================================================
+# 数据集参考配置（按需取消注释覆盖上面的默认值）
+#
+# ## CiteSeer
+# ep: 300
+# sep_degree: auto
+# expert_ep: 200
+# curriculum_ep: 300
+#
+# ## PubMed（约 19.7k 节点 / 88k 边）
+# ep: 200
+# sep_degree: auto
+# expert_ep: 150
+# curriculum_ep: 200
+#
+# ## ogbn-arxiv（169k 节点；专家改用 MLP 头以控制耗时）
+# ep: 150
+# expert_use_conv: False
+# expert_ep: 100
+# curriculum_ep: 150
+# ============================================================================

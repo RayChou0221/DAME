@@ -1,0 +1,3 @@
+warmup: 1                     # (int) Warmup epoch.
+keep_prob: 0.01               # (float) Keeping Probability.
+pred_temp: 2                  # (float) Prediction temperature.

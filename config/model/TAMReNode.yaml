@@ -1,0 +1,14 @@
+# Hyper-parameter for TAM
+warmup: 1                     # (int) Warmup epoch.
+tam_alpha: 2.5                # (float) coefficient of ACM.
+tam_beta: 0.5                 # (float) coefficient of ADM.
+temp_phi: 1.2                 # (float) classwise temperature.
+temp_gamma: 0.4               # (float) classwise temperature.
+
+# Hyper-parameter for ReNode
+pagerank_prob: 0.85                # (float) The probility of going down instead of going back to the starting position in the random walk.
+loss_name: "re-weight"             # (str) The training loss (including: ce, focal, re-weight, cb-softmax).
+factor_focal: 2.0                  # (float) alpha in Focal Loss.
+factor_cb: 0.9999                  # (float) beta in CB Loss.
+rn_base: 0.5                       # (float) Lower bound of RN.
+rn_max: 1.5                        # (float) Upper bound of RN.

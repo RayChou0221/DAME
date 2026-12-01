@@ -1,0 +1,11 @@
+df_1: 0.4
+df_2: 0.2
+de_1: 0.65
+de_2: 0.35
+tau: 0.13
+thres: 0.6
+lam: 0.28
+lam2: 2.85
+supervised: True
+balancedmask: False
+classcenter: True

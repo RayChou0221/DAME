@@ -1,0 +1,17 @@
+# Environment Settings
+seed: 100                       # (int) Random seed.
+save_dir: 'saved/'              # (str) The directory for saved models.
+sampling_type: 'long-tailed'     # (str) The directory for saved models. Could be one of ['step', 'long-tailed'].
+#sampling_type: 'step'     # (str) The directory for saved models. Could be one of ['step', 'long-tailed'].
+
+# Training Settings
+epochs: 300                     # (int) The number of training epochs.
+runs: 10                        # (int) The number of repetitions.
+learning_rate: 0.001            # (float) Learning rate.
+weight_decay: 0.0005            # (float) The weight decay value (L2 penalty) for optimizers.
+hidden: 256                     # (int) The feature dimension of hidden layer.
+dropout: 0.5                    # (float) The dropout rate.
+early_stop_patience: 50         # (int) The threshold for validation-based early stopping.
+monitor_value: 0.99             # (float) The monitor value for early stop.
+show_progress: False            # (bool) Whether to show the progress bar?
+#show_progress: True            # (bool) Whether to show the progress bar?

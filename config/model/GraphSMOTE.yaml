@@ -1,0 +1,1 @@
+portion: 1        # (float) Oversampling ratio: 0 indicates balancing to the average count; >0 indicates generating multiples

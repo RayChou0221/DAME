@@ -1,0 +1,14 @@
+meta_size: 2                # (int) Number of samples per class in the meta set.
+context_emb: "APPNP"        # (str) Context embedding type. choices=['SSGC', 'APPNP']
+depth: 8                    # (int) Aggregation depth.
+alpha: 0.1                  # (float) Aggregation alpha.
+meta_drop: 0.5              # (float) downsampling rate for meta set.
+syn_scale: 0.5              # (float) The scaling ratio for synthetic loss.
+ul_warmup: 0                # (int) Warmup period for unlabeled set.
+ul_decay_epoch: 1000        # (int) The decay epoch for unlabeled loss.
+ul_scale: 0.5               # (float) The scaling ratio for unlabeled loss.
+km_depth: 4                 # (int) Aggregation depth for computing KMedoids.
+km_alpha: 0.1               # (float) Aggregation alpha for computing KMedoids.
+km_method: 'pam'            # (str) Implementation of the KMedoids algorithm.
+km_metric: 'manhattan'      # (str) distance metrics for computing KMedoids. choices=['euclidean', 'cosine', 'manhattan']
+km_init: 'heuristic'        # (str) initialization methods for computing KMedoids. choices=['heuristic', 'k-medoids++', 'build']

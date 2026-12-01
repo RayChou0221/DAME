@@ -1,0 +1,7 @@
+no_pseudo: False              # (bool) prohibit to use pseudo labeling.
+warmup: 1                     # (int) Warmup epoch.
+T: 10                         # (int) Propogation step.
+lamda: 1                      # (float) The loss weight for pseudo labels.
+alpha: 0.05                   # (float) restart probability.
+is_prop: True                 # (bool) propogate at each epoch.
+beta: 0                       # (float) A scaling factor for controlling the intensity of the class balance adjustment.

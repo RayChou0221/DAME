@@ -1,0 +1,222 @@
+#这是Cora的配置（GCN/GAT）
+num_experts: 4          # (int) The number of message-passing experts.
+no_pseudo: False        # (bool) prohibit to use pseudo labeling.
+warmup: 1               # (int) Warmup epoch.
+lamda: 0.5              # (float) The loss weight for pseudo labels.
+mu: 5                 # (float) A scaling factor for controlling the intensity of the class balance adjustment.
+alpha: 0.25              # (float) A weight parameter for controlling the balance between the experts output and the residual connection.
+beta: 0.3              # (float) A weight parameter for controlling the balance between the final output and the residual connection.
+phi: 1.5                # (float) Gumbel-Softmax temperature: higher = softer distribution, lower = harder selection
+q: 0.75                  # (float) Per-class quantile for selecting high-confidence pseudo labels
+gamma: 0.1              # (float) Consistency weight for pseudo-labelled samples.
+kappa: 0.1
+tau_min: 0.5
+supervised_loss: "focal"  # (str) The supervised training loss (including: ce, focal, bs).
+
+
+##这是Cora的配置（SAGE）
+#num_experts: 4          # (int) The number of message-passing experts.
+#no_pseudo: False        # (bool) prohibit to use pseudo labeling.
+#warmup: 1               # (int) Warmup epoch.
+#lamda: 0.5              # (float) The loss weight for pseudo labels.
+#mu: 1.5                 # (float) A scaling factor for controlling the intensity of the class balance adjustment.
+#alpha: 0.25              # (float) A weight parameter for controlling the balance between the experts output and the residual connection.
+#beta: 0.              # (float) A weight parameter for controlling the balance between the final output and the residual connection.
+#phi: 1.5                # (float) Gumbel-Softmax temperature: higher = softer distribution, lower = harder selection
+#q: 0.75                  # (float) Per-class quantile for selecting high-confidence pseudo labels
+#gamma: 0.1              # (float) Consistency weight for pseudo-labelled samples.
+#kappa: 0.1
+#tau_min: 0.7
+#supervised_loss: "focal"  # (str) The supervised training loss (including: ce, focal, bs).
+
+
+##这是Citeseer的配置
+#num_experts: 4          # (int) The number of message-passing experts.
+#no_pseudo: False        # (bool) prohibit to use pseudo labeling.
+#warmup: 10               # (int) Warmup epoch.
+#lamda: 0.5              # (float) The loss weight for pseudo labels.
+#mu: 0.5                 # (float) A scaling factor for controlling the intensity of the class balance adjustment.
+#alpha: 0.35              # (float) A weight parameter for controlling the balance between the experts output and the residual connection.
+#beta: 0.75              # (float) A weight parameter for controlling the balance between the final output and the residual connection.
+#phi: 1.                # (float) Gumbel-Softmax temperature: higher = softer distribution, lower = harder selection
+#q: 0.75                 # (float) Per-class quantile for selecting high-confidence pseudo labels
+#gamma: 0.1  # (float) Consistency weight for pseudo-labelled samples.
+#kappa: 0.1
+#tau_min: 0.5
+#supervised_loss: "focal"  # (str) The supervised training loss (including: ce, focal, bs).
+
+
+##这是PubMed的GCN配置
+#num_experts: 4          # (int) The number of message-passing experts.
+#no_pseudo: False        # (bool) prohibit to use pseudo labeling.
+#warmup: 10             # (int) Warmup epoch.
+#lamda: 0.5              # (float) The loss weight for pseudo labels.
+#mu: 1.5                 # (float) A scaling factor for controlling the intensity of the class balance adjustment.
+#alpha: 0.35              # (float) A weight parameter for controlling the balance between the experts output and the residual connection.
+#beta: 0.85            # (float) A weight parameter for controlling the balance between the final output and the residual connection.
+#phi: 2.5                # (float) Gumbel-Softmax temperature: higher = softer distribution, lower = harder selection
+#q: 0.7                 # (float) Per-class quantile for selecting high-confidence pseudo labels
+#gamma: 0.1  # (float) Consistency weight for pseudo-labelled samples.
+#kappa: 0.1
+#tau_min: 0.45
+#supervised_loss: "focal"  # (str) The supervised training loss (including: ce, focal, bs).
+
+
+##这是PubMed的GAT\SAGE配置
+#num_experts: 4          # (int) The number of message-passing experts.
+#no_pseudo: False        # (bool) prohibit to use pseudo labeling.
+#warmup: 40             # (int) Warmup epoch.
+#lamda: 0.7              # (float) The loss weight for pseudo labels.
+#mu: 1.5                 # (float) A scaling factor for controlling the intensity of the class balance adjustment.
+#alpha: 0.35              # (float) A weight parameter for controlling the balance between the experts output and the residual connection.
+#beta: 0.85            # (float) A weight parameter for controlling the balance between the final output and the residual connection.
+#phi: 2.5                # (float) Gumbel-Softmax temperature: higher = softer distribution, lower = harder selection
+#q: 1                 # (float) Per-class quantile for selecting high-confidence pseudo labels
+#gamma: 0.2  # (float) Consistency weight for pseudo-labelled samples.
+#kappa: 0.1
+#tau_min: 0.75
+#supervised_loss: "focal"  # (str) The supervised training loss (including: ce, focal, bs).
+
+
+#这是Photo的配置(IR=20)
+#num_experts: 4          # (int) The number of message-passing experts.
+#no_pseudo: False        # (bool) prohibit to use pseudo labeling.
+#warmup: 20               # (int) Warmup epoch.
+#lamda: 0.9              # (float) The loss weight for pseudo labels.
+#mu: 2.5                 # (float) A scaling factor for controlling the intensity of the class balance adjustment.
+#alpha: 0.35              # (float) A weight parameter for controlling the balance between the experts output and the residual connection.
+#beta: 1.              # (float) A weight parameter for controlling the balance between the final output and the residual connection.
+#phi: 2.5                # (float) Gumbel-Softmax temperature: higher = softer distribution, lower = harder selection
+#q: 0.5                 # (float) Per-class quantile for selecting high-confidence pseudo labels
+#gamma: 0.5  # (float) Consistency weight for pseudo-labelled samples.
+#kappa: 0.1
+#tau_min: 0.5
+#supervised_loss: "bs"  # (str) The supervised training loss (including: ce, focal, bs).
+
+
+##这是Computers的配置(GCN)
+#num_experts: 4          # (int) The number of message-passing experts.
+#no_pseudo: False        # (bool) prohibit to use pseudo labeling.
+#warmup: 10               # (int) Warmup epoch.
+#lamda: 0.5              # (float) The loss weight for pseudo labels.
+#mu: 2.5                 # (float) A scaling factor for controlling the intensity of the class balance adjustment.
+#alpha: 0.35              # (float) A weight parameter for controlling the balance between the experts output and the residual connection.
+#beta: 1.              # (float) A weight parameter for controlling the balance between the final output and the residual connection.
+#phi: 2.5                # (float) Gumbel-Softmax temperature: higher = softer distribution, lower = harder selection
+#q: 0.9                 # (float) Per-class quantile for selecting high-confidence pseudo labels
+#gamma: 0.5  # (float) Consistency weight for pseudo-labelled samples.
+#kappa: 0.1
+#tau_min: 0.8
+#supervised_loss: "bs"  # (str) The supervised training loss (including: ce, focal, bs).
+
+
+##这是Computers的配置(GAT/SAGE)
+#num_experts: 4          # (int) The number of message-passing experts.
+#no_pseudo: False        # (bool) prohibit to use pseudo labeling.
+#warmup: 1               # (int) Warmup epoch.
+#lamda: 0.5              # (float) The loss weight for pseudo labels.
+#mu: 2.5                 # (float) A scaling factor for controlling the intensity of the class balance adjustment.
+#alpha: 0.35              # (float) A weight parameter for controlling the balance between the experts output and the residual connection.
+#beta: 1.              # (float) A weight parameter for controlling the balance between the final output and the residual connection.
+#phi: 2.5                # (float) Gumbel-Softmax temperature: higher = softer distribution, lower = harder selection
+#q: 0.9                 # (float) Per-class quantile for selecting high-confidence pseudo labels
+#gamma: 0.5  # (float) Consistency weight for pseudo-labelled samples.
+#kappa: 0.1
+#tau_min: 0.8
+#supervised_loss: "bs"  # (str) The supervised training loss (including: ce, focal, bs).
+
+
+##这是Chameleon的配置(GCN)
+#num_experts: 4          # (int) The number of message-passing experts.
+#no_pseudo: False        # (bool) prohibit to use pseudo labeling.
+#warmup: 1               # (int) Warmup epoch.
+#lamda: 0.5              # (float) The loss weight for pseudo labels.
+#mu: 1.5                 # (float) A scaling factor for controlling the intensity of the class balance adjustment.
+#alpha: 0.35              # (float) A weight parameter for controlling the balance between the experts output and the residual connection.
+#beta: 1.              # (float) A weight parameter for controlling the balance between the final output and the residual connection.
+#phi: 2.5                # (float) Gumbel-Softmax temperature: higher = softer distribution, lower = harder selection
+#q: 0.8                  # (float) Per-class quantile for selecting high-confidence pseudo labels
+#gamma: 0.5  # (float) Consistency weight for pseudo-labelled samples.
+#kappa: 0.1
+#tau_min: 0.5
+#supervised_loss: "bs"  # (str) The supervised training loss (including: ce, focal, bs).
+
+
+##这是Chameleon的配置(GAT/SAGE)
+#num_experts: 4          # (int) The number of message-passing experts.
+#no_pseudo: False        # (bool) prohibit to use pseudo labeling.
+#warmup: 1               # (int) Warmup epoch.
+#lamda: 0.5              # (float) The loss weight for pseudo labels.
+#mu: 1.5                 # (float) A scaling factor for controlling the intensity of the class balance adjustment.
+#alpha: 0.5              # (float) A weight parameter for controlling the balance between the experts output and the residual connection.
+#beta: 0.5              # (float) A weight parameter for controlling the balance between the final output and the residual connection.
+#phi: 2.5                # (float) Gumbel-Softmax temperature: higher = softer distribution, lower = harder selection
+#q: 0.9                  # (float) Per-class quantile for selecting high-confidence pseudo labels
+#gamma: 0.5  # (float) Consistency weight for pseudo-labelled samples.
+#kappa: 0.1
+#tau_min: 0.5
+#supervised_loss: "bs"  # (str) The supervised training loss (including: ce, focal, bs).
+
+
+##这是Squirrel的配置
+#num_experts: 4          # (int) The number of message-passing experts.
+#no_pseudo: False        # (bool) prohibit to use pseudo labeling.
+#warmup: 10               # (int) Warmup epoch.
+#lamda: 0.7              # (float) The loss weight for pseudo labels.
+#mu: 0.5                 # (float) A scaling factor for controlling the intensity of the class balance adjustment.
+#alpha: 0.35              # (float) A weight parameter for controlling the balance between the experts output and the residual connection.
+#beta: 1.              # (float) A weight parameter for controlling the balance between the final output and the residual connection.
+#phi: 2.5                # (float) Gumbel-Softmax temperature: higher = softer distribution, lower = harder selection
+#q: 0.85                  # (float) Per-class quantile for selecting high-confidence pseudo labels
+#gamma: 0.1  # (float) Consistency weight for pseudo-labelled samples.
+#kappa: 0.1
+#tau_min: 0.45
+#supervised_loss: "focal"  # (str) The supervised training loss (including: ce, focal, bs).
+
+
+##这是Wisconsin的配置
+#num_experts: 4          # (int) The number of message-passing experts.
+#no_pseudo: False        # (bool) prohibit to use pseudo labeling.
+#warmup: 10               # (int) Warmup epoch.
+#lamda: 0.5              # (float) The loss weight for pseudo labels.
+#mu: 1.5                 # (float) A scaling factor for controlling the intensity of the class balance adjustment.
+#alpha: 0.4              # (float) A weight parameter for controlling the balance between the experts output and the residual connection.
+#beta: 1.              # (float) A weight parameter for controlling the balance between the final output and the residual connection.
+#phi: 2.5                # (float) Gumbel-Softmax temperature: higher = softer distribution, lower = harder selection
+#q: 0.8                 # (float) Per-class quantile for selecting high-confidence pseudo labels
+#gamma: 0.1  # (float) Consistency weight for pseudo-labelled samples.
+#kappa: 0.1
+#tau_min: 0.5
+#supervised_loss: "bs"  # (str) The supervised training loss (including: ce, focal, bs).
+
+
+##这是Roman-Empire的配置
+#num_experts: 4          # (int) The number of message-passing experts.
+#no_pseudo: False        # (bool) prohibit to use pseudo labeling.
+#warmup: 20               # (int) Warmup epoch.
+#lamda: 0.5              # (float) The loss weight for pseudo labels.
+#mu: 1.5                 # (float) A scaling factor for controlling the intensity of the class balance adjustment.
+#alpha: 0.35              # (float) A weight parameter for controlling the balance between the experts output and the residual connection.
+#beta: 0.8              # (float) A weight parameter for controlling the balance between the final output and the residual connection.
+#phi: 2.5                # (float) Gumbel-Softmax temperature: higher = softer distribution, lower = harder selection
+#q: 0.9                 # (float) Per-class quantile for selecting high-confidence pseudo labels
+#gamma: 0.1  # (float) Consistency weight for pseudo-labelled samples.
+#kappa: 0.1
+#tau_min: 0.5
+#supervised_loss: "bs"  # (str) The supervised training loss (including: ce, focal, bs).
+
+
+##这是Penn94的配置
+#num_experts: 4          # (int) The number of message-passing experts.
+#no_pseudo: False        # (bool) prohibit to use pseudo labeling.
+#warmup: 20               # (int) Warmup epoch.
+#lamda: 0.5              # (float) The loss weight for pseudo labels.
+#mu: 1.5                 # (float) A scaling factor for controlling the intensity of the class balance adjustment.
+#alpha: 0.35              # (float) A weight parameter for controlling the balance between the experts output and the residual connection.
+#beta: 0.8              # (float) A weight parameter for controlling the balance between the final output and the residual connection.
+#phi: 2.5                # (float) Gumbel-Softmax temperature: higher = softer distribution, lower = harder selection
+#q: 0.9                 # (float) Per-class quantile for selecting high-confidence pseudo labels
+#gamma: 0.1  # (float) Consistency weight for pseudo-labelled samples.
+#kappa: 0.1
+#tau_min: 0.5
+#supervised_loss: "bs"  # (str) The supervised training loss (including: ce, focal, bs).
