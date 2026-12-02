@@ -26,8 +26,6 @@ class DAME(BaseModel):
         self.criterion_u = BalancedLoss(mu=self.params['mu'])
         self.pred_label = None
         self.pseudo_mask = None
-        self.utilize_list = []
-        self.pseudo_acc = []
         # 初始化模型和损失函数
         self.model, self.optimizer, self.scheduler = self.init_model()
         self.criterion = self.criterion.to(self.device)
@@ -62,7 +60,7 @@ class DAME(BaseModel):
         return model.to(self.device), optimizer, scheduler
 
     @torch.no_grad()
-    def get_all_preds(self, epoch):
+    def get_all_preds(self):
         model = self.model
         model.eval()
         x, edge_index = self.data.x, self.data.edge_index
@@ -103,16 +101,6 @@ class DAME(BaseModel):
 
         # 缓存每类伪标签数量，后续做类别加权损失
         self.pseudo_cls_cnt = torch.bincount(self.pred_label[self.pseudo_mask], minlength=self.num_cls)
-        self.utilize_list.append(self.pseudo_mask.sum().item() / (self.data.unlabel_mask.sum().item() + 1e-6))
-
-        # 【新增】记录当前 Epoch 的数量和准确率
-        pseudo_count = self.pseudo_mask.sum().item()
-        if pseudo_count > 0:
-            # 因为 pseudo_mask 已经只在 unlabel_mask 上为 True，直接对比真实标签即可
-            correct = (self.pred_label[self.pseudo_mask] == self.data.y[self.pseudo_mask]).sum().item()
-            acc = correct / pseudo_count
-        else:
-            acc = 0.0
 
     def _perturb_edge_index(self, edge_index, epoch):
         if self.model.training:
@@ -201,9 +189,6 @@ class DAME(BaseModel):
         optimizer.step()
 
     def train(self, r):
-        self.utilize_list = []
-        self.pseudo_acc = []
-
         best_val_bacc_f1 = 0
         best_val_acc = 0
         best_val_bacc = 0
@@ -214,7 +199,7 @@ class DAME(BaseModel):
         for epoch in range(1, self.params['epochs'] + 1):
 
             if not self.params['no_pseudo']:
-                self.get_all_preds(epoch)  # 生成伪标签
+                self.get_all_preds()  # 生成伪标签
 
             # 训练一个 epoch
             self.train_epoch(epoch)
@@ -490,12 +475,7 @@ class AdaptivePropagationUnits(nn.Module):
     def forward(self, x, edge_index):
         res = x
         gating_weights = self.gating(x)  # [N, K]
-
-        # 【新增这行】截获并保存路由权重
-        self.last_gating_weights = gating_weights.detach()
-
         expert_outputs = [expert(x, edge_index, res) for expert in self.experts]
-
         combined_output = torch.zeros_like(expert_outputs[0])
         for i, output in enumerate(expert_outputs):
             combined_output += gating_weights[:, i].unsqueeze(1) * output
@@ -529,10 +509,6 @@ class OutputLayer(nn.Module):
             gate = F.gumbel_softmax(self.FFNGate(x), tau=self.params['phi'], hard=False, dim=-1)
         else:
             gate = F.softmax(self.FFNGate(x), dim=-1)
-
-        # 【新增】保存 GLU 权重用于路由分析
-        self.last_glu_weights = gate.detach()
-
         x = torch.stack([layer(x) for layer in self.GLUList], dim=1)  # 堆叠所有专家输出
         x = torch.sum(x * gate.unsqueeze(-1), dim=1)  # 加权求和
         return x
@@ -554,7 +530,8 @@ class MultiExpertMessagePassing(nn.Module):
         self.InputLayer = nn.Linear(self.data.num_node_features, self.hidden)
 
         # 自适应传播单元
-        self.AdaptivePropagationUnits = nn.ModuleList([AdaptivePropagationUnits(args, params) for _ in range(self.n_layer)])
+        self.AdaptivePropagationUnits = nn.ModuleList(
+            [AdaptivePropagationUnits(args, params) for _ in range(self.n_layer)])
 
         # 输出层
         self.OutputLayer = OutputLayer(args, params)
